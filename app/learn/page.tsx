@@ -5,7 +5,7 @@ import { PROPERTIES } from "@/lib/data/properties";
 import { LEARN_ARTICLES } from "@/lib/learn-articles";
 import { ArticlesFilter } from "./articles-filter";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: "Learn — Tokenized Real Estate Guides & Reviews | Brickwise" },

@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { PROPERTIES } from "@/lib/data/properties";
 import { FireEvent } from "@/components/analytics/page-view-tracker";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "What Is Tokenized Real Estate? Complete Guide (2026) | Brickwise",

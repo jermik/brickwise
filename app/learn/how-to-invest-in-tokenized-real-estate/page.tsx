@@ -6,7 +6,7 @@ import { FireEvent } from "@/components/analytics/page-view-tracker";
 import { StickyLearnCta } from "@/components/conversion/sticky-learn-cta";
 import { EmailCaptureWidget } from "@/components/conversion/email-capture-widget";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "How to Invest in Tokenized Real Estate: Step-by-Step Guide (2026) | Brickwise",
