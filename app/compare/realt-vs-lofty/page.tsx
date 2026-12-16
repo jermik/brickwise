@@ -6,7 +6,7 @@ import { PROPERTIES } from "@/lib/data/properties";
 import { getRecommendation } from "@/lib/recommendations";
 import { FireEvent } from "@/components/analytics/page-view-tracker";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: "RealT vs Lofty (2026): Platform Comparison — Brickwise" },

@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { PROPERTIES } from "@/lib/data/properties";
 import { FireEvent } from "@/components/analytics/page-view-tracker";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Lofty Review 2026: Yield, Fees, Risks & How It Works | Brickwise",

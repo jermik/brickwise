@@ -6,7 +6,7 @@ import { PROPERTIES } from "@/lib/data/properties";
 import { getRecommendation } from "@/lib/recommendations";
 import type { Platform } from "@/lib/types";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const PLATFORM_META: Record<
   string,

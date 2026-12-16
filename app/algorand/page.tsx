@@ -10,7 +10,7 @@ import {
 import { ProjectList } from "@/components/algorand/project-list";
 import { ProjectLogo } from "@/components/algorand/project-logo";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: `Algorand Ecosystem (${ALGORAND_TOTAL_COUNT}+ Projects) — DeFi, NFTs, Wallets, RWA | Brickwise`,

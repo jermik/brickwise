@@ -156,9 +156,27 @@ export default clerkMiddleware(async (auth, req) => {
   return NextResponse.next();
 });
 
+// Every proxy run costs Active CPU on Vercel, and bots hit the public pages non-stop. In November
+// 2026 that used up the free allowance and Vercel took every site on the account offline. So the
+// proxy only runs where Clerk or the CRM subdomain needs it. Any new server-side auth() call must
+// live under a path listed here, or Clerk throws. Covered by tests/unit/proxy-matcher.test.ts.
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/crm/:path*",
+    "/growthos/:path*",
+    "/sign-in/:path*",
+    "/sign-up/:path*",
     "/(api|trpc)(.*)",
+    // The whole CRM subdomain, static files excepted.
+    {
+      source:
+        "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+      has: [{ type: "host", value: "crm.brickwise.pro" }],
+    },
+    {
+      source:
+        "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+      has: [{ type: "host", value: "crm.localhost" }],
+    },
   ],
 };

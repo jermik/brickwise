@@ -7,7 +7,7 @@ import { getRecommendation } from "@/lib/recommendations";
 import { EmailCaptureWidget } from "@/components/conversion/email-capture-widget";
 
 // Regenerate every hour so rankings stay fresh without a redeploy
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 type Category = "highest-yield" | "buy-signals" | "undervalued" | "new-listings";
 
